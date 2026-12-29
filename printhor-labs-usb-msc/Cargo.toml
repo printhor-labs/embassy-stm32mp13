@@ -1,0 +1,20 @@
+[package]
+name = "printhor-labs-usb-msc"
+version = "0.0.1"
+edition = "2024"
+authors = ["Carlos Barrales Ruiz <cbruiz@gmail.com>"]
+description = "USB mass storage class for embassy-usb: the application as a removable disk, async and without allocator"
+readme = "README.md"
+repository = "https://github.com/printhor-labs/embassy-stm32mp13"
+documentation = "https://docs.rs/printhor-labs-usb-msc"
+keywords = ["usb", "mass-storage", "embassy", "scsi", "no-std"]
+categories = ["embedded", "hardware-support", "no-std::no-alloc"]
+license = "MIT"
+
+[dependencies]
+embassy-usb = { version = "0.6.0", default-features = false }
+
+[workspace]
+
+# None, not even those of the workspace of who uses it by path (cargo warns otherwise)
+[lints]

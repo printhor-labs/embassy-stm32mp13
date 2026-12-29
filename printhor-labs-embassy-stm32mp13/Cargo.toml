@@ -1,0 +1,67 @@
+[package]
+name = "printhor-labs-embassy-stm32mp13"
+version = "0.0.1"
+edition = "2024"
+authors = ["Carlos Barrales Ruiz <cbruiz@gmail.com>"]
+description = "Bare-metal Embassy HAL for the STM32MP13 (Cortex-A7): start-up, MMU, GIC, time driver and peripherals"
+readme = "README.md"
+repository = "https://github.com/printhor-labs/embassy-stm32mp13"
+documentation = "https://docs.rs/printhor-labs-embassy-stm32mp13"
+categories = ["embedded", "hardware-support", "no-std", "asynchronous"]
+keywords = ["embassy", "stm32mp1", "cortex-a", "no-std", "bare-metal"]
+# The settings of the DDR (src/boot.rs) are STMicroelectronics': LICENSE-BSD-3-Clause
+license = "MIT AND BSD-3-Clause"
+# The linker script goes to the final binary through its build script (DEP_EMBASSY_STM32MP13_LINK_X)
+links = "embassy_stm32mp13"
+
+[package.metadata.docs.rs]
+features = ["executor", "usb-otg", "boot"]
+targets = ["armv7a-none-eabihf"]
+
+[lib]
+name = "embassy_stm32mp13"
+
+[features]
+default = ["rt", "time-driver"]
+# Start-up code, exception vectors and the MMU table
+rt = []
+# embassy-time driver on the generic timer of the Cortex-A7
+time-driver = ["dep:embassy-time-driver", "dep:embassy-time-queue-utils"]
+# The executors of embassy: the main one and those run by an interrupt (see `executor`)
+executor = ["dep:embassy-executor"]
+# The USB OTG HS device (USB-C of the Odyssey)
+usb-otg = ["dep:embassy-usb-synopsys-otg", "dep:embassy-usb-driver"]
+# Clock tree and DDR bring-up: only for the first stage boot loader, which runs from the SYSRAM
+boot = []
+defmt = [
+    "dep:defmt", "embassy-embedded-hal/defmt", "embassy-hal-internal/defmt", "embassy-sync/defmt", "embassy-time/defmt",
+    "embedded-hal/defmt-03",
+]
+
+[dependencies]
+defmt = { version = "1.0", optional = true }
+critical-section = { version = "1.2.0", features = ["restore-state-bool"] }
+embassy-executor = { version = "0.10.0", default-features = false, optional = true }
+embassy-embedded-hal = { version = "0.6.0", default-features = false }
+embassy-hal-internal = { version = "0.5.0", default-features = false }
+embassy-sync = { version = "0.8.0", default-features = false }
+embassy-time = { version = "0.5.1", default-features = false }
+embassy-time-driver = { version = "0.2.2", optional = true, features = ["tick-hz-1_000_000"] }
+embassy-time-queue-utils = { version = "0.3.0", optional = true }
+embassy-usb-synopsys-otg = { version = "0.4.0", optional = true }
+embassy-usb-driver = { version = "0.2.2", optional = true }
+embedded-can = "0.4.1"
+embedded-hal = "1.0"
+embedded-hal-async = "1.0"
+embedded-hal-02 = { package = "embedded-hal", version = "0.2.7", features = ["unproven"] }
+embedded-io = "0.7"
+embedded-io-async = "0.7"
+nb = "1.1"
+rand_core_06 = { package = "rand_core", version = "0.6" }
+rand_core_09 = { package = "rand_core", version = "0.9" }
+
+[profile.release]
+panic = "abort"
+debug = 1
+
+[workspace]

@@ -1,0 +1,25 @@
+[package]
+name = "printhor-labs-embassy-stm32mp13-examples"
+version = "0.0.1"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+embassy-stm32mp13 = { package = "printhor-labs-embassy-stm32mp13", version = "0.0.1", path = "../../printhor-labs-embassy-stm32mp13", features = ["executor", "usb-otg"] }
+critical-section = "1.2"
+embassy-executor = { version = "0.10.0", default-features = false }
+embassy-futures = "0.1.2"
+embassy-time = { version = "0.5.1", features = ["tick-hz-1_000_000"] }
+embassy-usb = { version = "0.6.0", default-features = false }
+embassy-usb-logger = "0.6.0"
+embedded-hal-async = "1.0"
+embedded-io-async = "0.7"
+log = "0.4"
+static_cell = "2.1"
+
+[profile.release]
+panic = "abort"
+debug = 2
+
+[workspace]

@@ -1,0 +1,9 @@
+target/
+.idea/
+# Documents of ST and Seeed, not ours to distribute (see CLAUDE.md)
+reference
+Cargo.lock
+__pycache__/
+*.IMG
+/*.md
+!/README.md

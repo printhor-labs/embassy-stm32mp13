@@ -1,0 +1,5 @@
+# As embassy's. The first two need a nightly rustfmt: the stable one says so, and formats the rest
+group_imports = "StdExternalCrate"
+imports_granularity = "Module"
+edition = "2024"
+max_width = 120

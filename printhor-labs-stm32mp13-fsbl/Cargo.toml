@@ -1,0 +1,48 @@
+[package]
+name = "printhor-labs-stm32mp13-fsbl"
+version = "0.0.1"
+edition = "2024"
+authors = ["Carlos Barrales Ruiz <cbruiz@gmail.com>"]
+description = "First stage boot loader of the bare-metal STM32MP13 firmwares: supplies, clocks, DDR, and loads the application"
+readme = "README.md"
+repository = "https://github.com/printhor-labs/embassy-stm32mp13"
+keywords = ["bootloader", "stm32mp1", "cortex-a", "no-std", "bare-metal"]
+categories = ["embedded", "no-std::no-alloc"]
+license = "MIT"
+
+[package.metadata.docs.rs]
+targets = ["thumbv7a-none-eabihf"]
+
+[[bin]]
+name = "fsbl"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+embassy-stm32mp13 = { package = "printhor-labs-embassy-stm32mp13", version = "0.0.1", path = "../printhor-labs-embassy-stm32mp13", features = ["usb-otg", "boot", "executor"] }
+printhor-labs-usb-msc = { version = "0.0.1", path = "../printhor-labs-usb-msc" }
+embassy-executor = "0.10.0"
+embassy-time = { version = "0.5.1", features = ["tick-hz-1_000_000"] }
+embassy-futures = "0.1.2"
+embassy-usb = { version = "0.6.0", default-features = false }
+static_cell = "2.1"
+embedded-sdmmc = { version = "0.10.0", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = 1
+
+# Only optimized does it fit in the SYSRAM: also in the build that `cargo publish` checks
+[profile.dev]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug-assertions = false
+overflow-checks = false
+
+[workspace]

@@ -1,0 +1,5 @@
+[toolchain]
+channel = "stable"
+targets = ["armv7a-none-eabihf", "thumbv7a-none-eabihf"]
+components = ["llvm-tools", "clippy", "rustfmt"]
+profile = "minimal"

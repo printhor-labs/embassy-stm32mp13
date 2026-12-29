@@ -1,0 +1,6 @@
+[build]
+# Thumb-2: a third smaller, for the 128 KB of the SYSRAM and a shorter load
+target = "thumbv7a-none-eabihf"
+
+[target.thumbv7a-none-eabihf]
+rustflags = ["-C", "target-cpu=cortex-a7"]

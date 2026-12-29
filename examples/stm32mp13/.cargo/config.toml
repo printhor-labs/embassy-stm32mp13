@@ -1,0 +1,7 @@
+[build]
+target = "armv7a-none-eabihf"
+
+[target.armv7a-none-eabihf]
+rustflags = ["-C", "target-cpu=cortex-a7"]
+# `cargo run` loads the example into the RAM of the board through the USB, and shows its log
+runner = "../../odyssey.py run --console"
